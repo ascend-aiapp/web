@@ -1,0 +1,1 @@
+import{rr as e}from"./vendor-other-EzbPEdNC.js";var t=e();function n(){return(0,t.jsx)(`div`,{style:{display:`flex`,alignItems:`center`,justifyContent:`center`,padding:40},children:(0,t.jsx)(`div`,{style:{width:24,height:24,borderRadius:`50%`,border:`2px solid var(--bdr)`,borderTopColor:`var(--acc)`,animation:`spin 0.8s linear infinite`}})})}export{n as t};

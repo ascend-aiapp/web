@@ -1,0 +1,1 @@
+import{n as e}from"./supabaseClient-C7X-RQpg.js";import{a as t,i as n}from"./permissions-Bb9mUMTd.js";async function r(){try{let{data:t}=await e.auth.getUser();return t?.user?.id||null}catch{return null}}async function i(e,t){return n(t||await r(),e)}async function a(e,n){return t(n||await r(),e)}export{a as n,i as t};
