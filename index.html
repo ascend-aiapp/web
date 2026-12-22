@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en" class="light" data-theme="light">
+  <head>
+    <!--
+      PRE-PAINT COLOUR FALLBACK
+      -------------------------
+      This exists only to cover the few milliseconds before the stylesheet
+      bundle is parsed. It deliberately does NOT use `!important` and it is
+      keyed off `data-theme`, so it can never out-vote the real theme layer
+      (src/styles/theme.css) and it can never pin one mode's colour on the
+      other. The two values below are copies of `--color-background` from the
+      light and dark blocks in that file.
+    -->
+    <style>
+      html { background-color: #F6F9F9; color-scheme: light; }
+      html[data-theme="dark"] { background-color: #0C1517; color-scheme: dark; }
+    </style>
+    <!-- Resolve the stored theme preference before the first paint. Mirrors
+         src/lib/theme.js exactly: "light" | "dark" | "system" -> resolved. -->
+    <script>
+      ;(function () {
+        try {
+          var stored = localStorage.getItem("ascend-theme-preference");
+          if (stored !== "light" && stored !== "dark" && stored !== "system") {
+            var legacy = localStorage.getItem("ascend-theme");
+            stored = legacy === "dark" || legacy === "light" ? legacy : "light";
+          }
+          var resolved =
+            stored === "system"
+              ? window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light"
+              : stored;
+          var root = document.documentElement;
+          root.setAttribute("data-theme", resolved);
+          root.setAttribute("data-theme-preference", stored);
+          root.classList.add(resolved === "dark" ? "dark" : "light");
+          root.classList.remove(resolved === "dark" ? "light" : "dark");
+        } catch (e) {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <!--
+      FAVICONS — white ASCEND symbol on solid #00A5AA, no wordmark.
+      The `?v=` token busts any cached copy of the old (purple) icon. This
+      combination is identical in Light and Dark Mode, so no runtime swap is
+      needed.
+    -->
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=ascend-2026-11-25" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png?v=ascend-2026-11-25" />
+    <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png?v=ascend-2026-11-25" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=ascend-2026-11-25" />
+    <link rel="manifest" href="./manifest.webmanifest?v=ascend-2026-11-25" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#F6F9F9" />
+    <title>Ascend</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="./assets/index-CARCFjdj.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-CNC7AqOf.js">
+    <link rel="modulepreload" crossorigin href="./assets/vendor-other-EzbPEdNC.js">
+    <link rel="modulepreload" crossorigin href="./assets/vendor-react-BMPZD4ap.js">
+    <link rel="modulepreload" crossorigin href="./assets/vendor-router-De_LUL8I.js">
+    <link rel="modulepreload" crossorigin href="./assets/vendor-supabase-C9ImbnGJ.js">
+    <link rel="modulepreload" crossorigin href="./assets/supabaseClient-C7X-RQpg.js">
+    <link rel="modulepreload" crossorigin href="./assets/supabase-Dj0lp0Wc.js">
+    <link rel="modulepreload" crossorigin href="./assets/permissions-Bb9mUMTd.js">
+    <link rel="modulepreload" crossorigin href="./assets/notificationService-BUhx75md.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-DXqGwo-k.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
