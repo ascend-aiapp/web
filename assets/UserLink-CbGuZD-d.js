@@ -1,0 +1,1 @@
+import{n as e,t}from"./jsx-runtime-D8nDyRPw.js";import{Xt as n}from"./index-7M0ajv6u.js";e();var r=t(),i=({userId:e,username:t,className:i=``,children:a})=>{let o=n();return(0,r.jsx)(`div`,{onClick:n=>{n.stopPropagation(),t?o(`/profile/${t}`):e&&o(`/profile/id/${e}`)},className:`cursor-pointer hover:opacity-80 transition-opacity ${i}`,children:a})};export{i as t};
