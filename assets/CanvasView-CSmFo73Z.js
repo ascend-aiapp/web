@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-D8nDyRPw.js";import{Gt as t,Zt as n}from"./index-7M0ajv6u.js";var r=e();function i(){let{canvasId:e}=n();return e?(0,r.jsx)(t,{to:`/second-brain?view=whiteboard&id=${encodeURIComponent(e)}`,replace:!0}):(0,r.jsx)(t,{to:`/second-brain`,replace:!0})}export{i as default};
