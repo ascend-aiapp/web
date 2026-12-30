@@ -1,10 +1,12 @@
 {
-  "name": "Ascend",
-  "short_name": "Ascend",
-  "description": "Focus. Grow. Ascend.",
-  "start_url": "./",
-  "scope": "./",
+  "id": "/",
+  "name": "ASCEND — Personal Progress & Intelligence",
+  "short_name": "ASCEND",
+  "description": "Turn meaningful goals into clear pathways, focused action and measurable progress.",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
+  "orientation": "any",
   "background_color": "#F6F9F9",
   "theme_color": "#00A5AA",
   "icons": [
