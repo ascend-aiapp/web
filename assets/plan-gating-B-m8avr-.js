@@ -1,1 +1,0 @@
-import{n as e}from"./supabaseClient-CR7gghOd.js";import{i as t,r as n}from"./permissions-A-qJje0H.js";async function r(){try{let{data:t}=await e.auth.getUser();return t?.user?.id||null}catch{return null}}async function i(e,t){return n(t||await r(),e)}async function a(e,n){return t(n||await r(),e)}export{a as n,i as t};
